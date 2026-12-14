@@ -34,7 +34,7 @@
       <li><a href="#doi-chieu">Đối chiếu từng tiêu chí</a></li>
       <li><a href="#phieu">Lập phiếu hỗ trợ kiểm tra</a></li>
     </ol>
-    <p>Phiên bản 2.1: đã tải được nhiều ảnh và nhận diện chữ. Chưa có dữ liệu pháp luật và chức năng lưu.</p>
+    <p>Phiên bản 2.2: đã tải được nhiều ảnh và nhận diện chữ. Chưa có dữ liệu pháp luật và chức năng lưu.</p>
   </section>
 
   <section id="anh">
@@ -55,11 +55,21 @@
 
   <section id="ocr">
     <h2>Văn bản trên nhãn</h2>
+    <label>Ngôn ngữ<select id="lang"><option value="vie">Tiếng Việt</option><option value="vie+eng">Tiếng Việt và tiếng Anh</option></select></label>
+    <label>Bố cục chữ<select id="psm"><option value="11">Nhiều khối chữ rải rác (khuyên dùng)</option><option value="6">Một khối chữ liền</option><option value="3">Tự động chia cột</option></select></label>
+    <fieldset><legend>Phương án đọc</legend>
+      <label><input type="checkbox" id="m-orig" checked> Ảnh gốc</label>
+      <label><input type="checkbox" id="m-gray" checked> Ảnh xám tăng tương phản</label>
+      <label><input type="checkbox" id="m-binary" checked> Ảnh nhị phân hóa</label>
+    </fieldset>
+    <label>Độ tương phản (ảnh xám, nhị phân)<input type="range" id="contrast" min="0.8" max="1.8" step="0.1" value="1.2"></label>
     <button id="run">Nhận diện chữ</button>
-    <p id="progress" class="note" role="status">Lần đầu cần có mạng để tải bộ đọc tiếng Việt.</p>
-    <label for="text">Kết quả nhận diện (sửa được)</label>
-    <textarea id="text" rows="14"></textarea>
-    <p class="note">OCR có thể sai dấu hoặc sót chữ. Hãy đối chiếu với nhãn thật.</p>
+    <button id="stop" class="alt" hidden>Dừng</button>
+    <p id="progress" class="note" role="status">Lần đầu cần có mạng để tải bộ đọc.</p>
+    <div id="results"></div>
+    <label for="text">Nội dung đã xác nhận (tổng hợp)</label>
+    <textarea id="text" rows="8" readonly placeholder="Chưa có ảnh nào được xác nhận"></textarea>
+    <p class="note">Độ tin cậy là điểm máy tự chấm, không phải tỷ lệ đúng. Số liệu, ngày tháng phải đối chiếu với nhãn thật.</p>
   </section>
 
   <section id="nhom">
@@ -77,6 +87,7 @@
   <section id="doi-chieu">
     <h2>Đối chiếu tiêu chí</h2>
     <p class="note">Chưa nạp bộ tiêu chí. Mỗi tiêu chí sẽ có một trạng thái và căn cứ pháp lý lấy từ thư viện.</p>
+    <label>Nội dung nhãn đã xác nhận<textarea id="matchText" rows="8" readonly placeholder="Xác nhận kết quả ở mục 2 trước"></textarea></label>
     <ul class="status">
       <li class="ok">Đã nhận diện</li>
       <li class="miss">Chưa tìm thấy trên ảnh</li>

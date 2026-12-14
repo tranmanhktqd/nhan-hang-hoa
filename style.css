@@ -32,3 +32,16 @@ th,td{border:1px solid #cfd8df;padding:8px;text-align:left}
 #thumbs img{width:100%;height:130px;object-fit:contain;background:#eef2f5;border-radius:6px}
 #thumbs button{margin:4px 0;min-height:40px;padding:8px}
 #cropCanvas{width:100%;touch-action:none;cursor:crosshair}
+fieldset{border:1px solid #9fb0bc;border-radius:6px}
+input[type=checkbox]{display:inline;width:auto;margin-right:8px}
+.review{display:grid;gap:12px}
+.review>div{min-width:0}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:6px;font-size:.85rem}
+.zoom{overflow:auto;max-height:70vh;border:1px solid #cfd8df}
+.zoom canvas{width:100%;height:auto;display:block}
+.ocr-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;border:1px solid #cfd8df;padding:8px}
+details{margin:8px 0}
+summary{cursor:pointer;padding:8px 0}
+mark{background:#ffe27a}
+@media(min-width:900px){main{max-width:1100px}.review{grid-template-columns:1fr 1fr}}
