@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143d5c">
+<title>Công cụ kiểm tra nhãn hàng hóa – Đội QLTT số 4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Công cụ hỗ trợ kiểm tra, đối chiếu nhãn hàng hóa</h1>
+  <p>Đội QLTT số 4</p>
+</header>
+<nav aria-label="Chức năng">
+  <a href="#trang-chu">Trang chủ</a>
+  <a href="#anh">1. Ảnh nhãn</a>
+  <a href="#ocr">2. Văn bản</a>
+  <a href="#nhom">3. Nhóm hàng</a>
+  <a href="#doi-chieu">4. Đối chiếu</a>
+  <a href="#phieu">5. Phiếu</a>
+  <a href="#ho-so">Hồ sơ</a>
+  <a href="#xuat">Xuất dữ liệu</a>
+</nav>
+<main>
+  <p class="warn">Đây là công cụ hỗ trợ, không kết luận vi phạm. Kiểm soát viên phải xác minh thực tế.</p>
+
+  <section id="trang-chu">
+    <h2>Quy trình kiểm tra một nhãn</h2>
+    <ol class="steps">
+      <li><a href="#anh">Chụp hoặc tải ảnh nhãn</a></li>
+      <li><a href="#ocr">Nhận diện và sửa văn bản</a></li>
+      <li><a href="#nhom">Chọn nhóm hàng hóa</a></li>
+      <li><a href="#doi-chieu">Đối chiếu từng tiêu chí</a></li>
+      <li><a href="#phieu">Lập phiếu hỗ trợ kiểm tra</a></li>
+    </ol>
+    <p>Phiên bản 1: mới có khung giao diện. Chưa có OCR, dữ liệu pháp luật và chức năng lưu.</p>
+  </section>
+
+  <section id="anh">
+    <h2>Ảnh nhãn hàng hóa</h2>
+    <label class="btn">Chụp ảnh<input type="file" accept="image/*" capture="environment"></label>
+    <label class="btn alt">Chọn ảnh có sẵn<input type="file" accept="image/*"></label>
+    <img id="preview" alt="Ảnh nhãn đã chọn" hidden>
+    <p class="note">Ảnh chỉ hiển thị trên thiết bị này, không gửi đi đâu.</p>
+  </section>
+
+  <section id="ocr">
+    <h2>Văn bản trên nhãn</h2>
+    <button disabled>Nhận diện chữ (phiên bản sau)</button>
+    <label for="text">Kết quả nhận diện (sửa được)</label>
+    <textarea id="text" rows="10" placeholder="Có thể gõ thử nội dung nhãn tại đây"></textarea>
+  </section>
+
+  <section id="nhom">
+    <h2>Nhóm hàng hóa</h2>
+    <label for="group">Chọn nhóm (danh sách dự kiến)</label>
+    <select id="group">
+      <option>Thực phẩm</option>
+      <option>Mỹ phẩm</option>
+      <option>Đồ điện, điện tử</option>
+      <option>Đồ chơi trẻ em</option>
+      <option>Hàng hóa khác</option>
+    </select>
+  </section>
+
+  <section id="doi-chieu">
+    <h2>Đối chiếu tiêu chí</h2>
+    <p class="note">Chưa nạp bộ tiêu chí. Mỗi tiêu chí sẽ có một trạng thái và căn cứ pháp lý lấy từ thư viện.</p>
+    <ul class="status">
+      <li class="ok">Đã nhận diện</li>
+      <li class="miss">Chưa tìm thấy trên ảnh</li>
+      <li class="blur">Không đọc được</li>
+      <li class="na">Không áp dụng</li>
+      <li class="check">Cần xác minh</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Tiêu chí</th><th>Trạng thái</th><th>Căn cứ pháp lý</th></tr>
+      <tr><td colspan="3">Chưa có dữ liệu</td></tr>
+    </table></div>
+  </section>
+
+  <section id="phieu">
+    <h2>Phiếu hỗ trợ kiểm tra nhãn</h2>
+    <label>Tên hàng hóa<input type="text"></label>
+    <label>Cơ sở được kiểm tra<input type="text"></label>
+    <label>Ngày kiểm tra<input type="date"></label>
+    <label>Kiểm soát viên<input type="text"></label>
+    <label>Ghi chú xác minh<textarea rows="4"></textarea></label>
+    <button disabled>Lưu phiếu (phiên bản sau)</button>
+  </section>
+
+  <section id="ho-so">
+    <h2>Hồ sơ đã kiểm tra</h2>
+    <label>Tìm hồ sơ<input type="search" placeholder="Tên hàng hóa, cơ sở, ngày"></label>
+    <p class="note">Chưa có hồ sơ nào.</p>
+  </section>
+
+  <section id="xuat">
+    <h2>Chuyển dữ liệu sang thiết bị khác</h2>
+    <button disabled>Xuất hồ sơ (phiên bản sau)</button>
+    <button disabled>Nhập hồ sơ (phiên bản sau)</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
