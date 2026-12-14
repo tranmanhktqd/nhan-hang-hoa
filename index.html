@@ -34,7 +34,7 @@
       <li><a href="#doi-chieu">Đối chiếu từng tiêu chí</a></li>
       <li><a href="#phieu">Lập phiếu hỗ trợ kiểm tra</a></li>
     </ol>
-    <p>Phiên bản 2: đã tải được nhiều ảnh và nhận diện chữ. Chưa có dữ liệu pháp luật và chức năng lưu.</p>
+    <p>Phiên bản 2.1: đã tải được nhiều ảnh và nhận diện chữ. Chưa có dữ liệu pháp luật và chức năng lưu.</p>
   </section>
 
   <section id="anh">
@@ -42,6 +42,12 @@
     <label class="btn">Chụp ảnh<input type="file" accept="image/*" capture="environment"></label>
     <label class="btn alt">Chọn một hoặc nhiều ảnh<input type="file" accept="image/*" multiple></label>
     <ul id="thumbs"></ul>
+    <div id="cropBox" hidden>
+      <p>Kéo trên ảnh để khoanh sát vùng có chữ.</p>
+      <canvas id="cropCanvas"></canvas>
+      <button id="cropOk">Dùng vùng này</button>
+      <button id="cropAll" class="alt">Bỏ khoanh (đọc cả ảnh)</button>
+    </div>
     <p id="count" class="note">Chưa có ảnh.</p>
     <p><a href="#ocr">Tiếp theo: nhận diện chữ</a></p>
     <p class="note">Ảnh chỉ xử lý trên thiết bị này, không gửi đi đâu. Tải lại trang sẽ mất ảnh.</p>
