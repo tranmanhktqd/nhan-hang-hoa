@@ -34,22 +34,26 @@
       <li><a href="#doi-chieu">Đối chiếu từng tiêu chí</a></li>
       <li><a href="#phieu">Lập phiếu hỗ trợ kiểm tra</a></li>
     </ol>
-    <p>Phiên bản 1: mới có khung giao diện. Chưa có OCR, dữ liệu pháp luật và chức năng lưu.</p>
+    <p>Phiên bản 2: đã tải được nhiều ảnh và nhận diện chữ. Chưa có dữ liệu pháp luật và chức năng lưu.</p>
   </section>
 
   <section id="anh">
     <h2>Ảnh nhãn hàng hóa</h2>
     <label class="btn">Chụp ảnh<input type="file" accept="image/*" capture="environment"></label>
-    <label class="btn alt">Chọn ảnh có sẵn<input type="file" accept="image/*"></label>
-    <img id="preview" alt="Ảnh nhãn đã chọn" hidden>
-    <p class="note">Ảnh chỉ hiển thị trên thiết bị này, không gửi đi đâu.</p>
+    <label class="btn alt">Chọn một hoặc nhiều ảnh<input type="file" accept="image/*" multiple></label>
+    <ul id="thumbs"></ul>
+    <p id="count" class="note">Chưa có ảnh.</p>
+    <p><a href="#ocr">Tiếp theo: nhận diện chữ</a></p>
+    <p class="note">Ảnh chỉ xử lý trên thiết bị này, không gửi đi đâu. Tải lại trang sẽ mất ảnh.</p>
   </section>
 
   <section id="ocr">
     <h2>Văn bản trên nhãn</h2>
-    <button disabled>Nhận diện chữ (phiên bản sau)</button>
+    <button id="run">Nhận diện chữ</button>
+    <p id="progress" class="note" role="status">Lần đầu cần có mạng để tải bộ đọc tiếng Việt.</p>
     <label for="text">Kết quả nhận diện (sửa được)</label>
-    <textarea id="text" rows="10" placeholder="Có thể gõ thử nội dung nhãn tại đây"></textarea>
+    <textarea id="text" rows="14"></textarea>
+    <p class="note">OCR có thể sai dấu hoặc sót chữ. Hãy đối chiếu với nhãn thật.</p>
   </section>
 
   <section id="nhom">
@@ -102,6 +106,7 @@
     <button disabled>Nhập hồ sơ (phiên bản sau)</button>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
